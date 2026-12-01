@@ -1,6 +1,7 @@
 """Central configuration. Every setting comes from the environment or the .env file."""
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,6 +11,16 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
+
+
+def configure_logging(results_dir: Path) -> None:
+    results_dir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        filename=results_dir / "agent.log",
+        encoding="utf-8",
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s [%(process)d] %(name)s: %(message)s",
+    )
 
 
 def _str(name: str, default: str) -> str:

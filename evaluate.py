@@ -15,7 +15,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from config import Settings, load_settings
+from config import Settings, configure_logging, load_settings
 from corpus import load_corpus
 from graders import grade
 from llm import ModelError, OllamaClient
@@ -103,6 +103,7 @@ def main() -> int:
     args = parser.parse_args()
 
     settings = load_settings()
+    configure_logging(settings.results_dir)
     trials = args.trials or settings.trials
     tasks = json.loads(settings.tasks_path.read_text(encoding="utf-8"))["tasks"]
     corpus = load_corpus(settings.notices_path)

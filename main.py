@@ -9,7 +9,7 @@ import argparse
 import json
 import sys
 
-from config import load_settings
+from config import configure_logging, load_settings
 from llm import ModelError, OllamaClient
 from loop import run_agent
 from prompts import build_system_prompt
@@ -24,6 +24,7 @@ def main() -> int:
     args = parser.parse_args()
 
     settings = load_settings()
+    configure_logging(settings.results_dir)
     model = OllamaClient(settings.ollama_host, settings.model_name, settings.temperature,
                          settings.num_ctx, settings.seed, settings.model_timeout_s)
     try:

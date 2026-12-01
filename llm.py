@@ -4,10 +4,13 @@ OllamaClient is the real implementation; tests inject a scripted callable instea
 """
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from typing import Optional
 
 import requests
+
+logger = logging.getLogger(__name__)
 
 
 class ModelError(Exception):
@@ -33,13 +36,17 @@ class OllamaClient:
 
     def check(self) -> None:
         """Fail fast with a helpful message if Ollama is down or the model is not pulled."""
+        logger.info("Ollama request GET /api/tags model=%r", self.model)
         try:
             response = requests.get(f"{self.host}/api/tags", timeout=10)
+            logger.info("Ollama response GET /api/tags status=%d", response.status_code)
             response.raise_for_status()
             names = {m.get("name", "") for m in response.json().get("models", [])}
         except (requests.RequestException, ValueError) as exc:
+            logger.error("Ollama connection check failed: %r", str(exc))
             raise ModelError(f"Cannot reach Ollama at {self.host}: {exc}. Is it running? (ollama serve)") from exc
         if self.model not in names and f"{self.model}:latest" not in names:
+            logger.error("Ollama model unavailable model=%r", self.model)
             raise ModelError(f"Model {self.model!r} is not available in Ollama. Run: ollama pull {self.model}")
 
     def __call__(self, messages: list[dict]) -> LLMReply:
@@ -53,8 +60,10 @@ class OllamaClient:
             "format": "json",  # forces syntactically valid JSON; our schema validation does the rest
             "options": options,
         }
+        logger.info("Ollama request POST /api/chat model=%r", self.model)
         try:
             response = requests.post(f"{self.host}/api/chat", json=payload, timeout=self.timeout_s)
+            logger.info("Ollama response POST /api/chat status=%d", response.status_code)
             response.raise_for_status()
             data = response.json()
         except (requests.RequestException, ValueError) as exc:

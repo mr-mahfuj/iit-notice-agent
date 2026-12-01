@@ -13,6 +13,7 @@ Counting rules:
 from __future__ import annotations
 
 import json
+import logging
 import time
 from dataclasses import dataclass
 from typing import Optional
@@ -21,6 +22,8 @@ from llm import LLMReply, ModelError
 from prompts import build_system_prompt
 from schemas import parse_reply
 from tools import ToolRegistry
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -68,6 +71,7 @@ def _execute_tool(registry: ToolRegistry, tool: str, arguments: dict) -> tuple[d
 def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, max_retries: int = 2,
               system_prompt: Optional[str] = None) -> AgentResult:
     """Run one attempt. `model` is any callable: model(messages) -> LLMReply (or str)."""
+    logger.info("Agent request question=%r", question)
     messages = [
         {"role": "system", "content": system_prompt if system_prompt is not None else build_system_prompt(registry)},
         {"role": "user", "content": question},
@@ -82,15 +86,19 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
 
     while steps < max_steps:
         steps += 1
+        logger.info("Model request step=%d messages=%r", steps, messages)
         try:
             reply = model(messages)
         except ModelError as exc:
+            logger.error("Model error step=%d error=%r", steps, str(exc))
             usage_known = False
             trace.append({"step": steps, "type": "model_error", "error": str(exc)})
             status = "model_error"
             break
         if isinstance(reply, str):
             reply = LLMReply(content=reply)
+        logger.info("Model reply step=%d input_tokens=%s output_tokens=%s content=%r",
+                    steps, reply.input_tokens, reply.output_tokens, reply.content)
         if reply.input_tokens is None or reply.output_tokens is None:
             usage_known = False
         else:
@@ -100,6 +108,7 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
         parsed, error = parse_reply(reply.content, registry)
 
         if error:  # invalid reply: tell the model what was wrong and ask again, while retries remain
+            logger.info("Invalid model reply step=%d error=%r", steps, error)
             trace.append({"step": steps, "type": "invalid_reply", "raw": reply.content[:2000], "error": error})
             if retries >= max_retries:
                 status = "malformed_reply"
@@ -117,7 +126,11 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
 
         tool_calls += 1
         call_id = f"call_{tool_calls}"
+        logger.info("Tool call step=%d call_id=%s tool=%s arguments=%r",
+                    steps, call_id, parsed["tool"], parsed["arguments"])
         observation, duration_ms = _execute_tool(registry, parsed["tool"], parsed["arguments"])
+        logger.info("Tool result step=%d call_id=%s duration_ms=%d observation=%r",
+                    steps, call_id, duration_ms, observation)
         trace.append({
             "step": steps, "type": "tool_call", "call_id": call_id, "tool": parsed["tool"],
             "arguments": parsed["arguments"], "observation": observation, "duration_ms": duration_ms,
@@ -125,6 +138,9 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
         messages.append({"role": "assistant", "content": reply.content})
         messages.append({"role": "user", "content": _observation_message(call_id, parsed["tool"], observation)})
 
+    wall_clock_ms = round((time.perf_counter() - started) * 1000)
+    logger.info("Agent finished status=%s steps=%d tool_calls=%d retries=%d duration_ms=%d final_answer=%r",
+                status, steps, tool_calls, retries, wall_clock_ms, final_answer)
     return AgentResult(
         status=status,
         final_answer=final_answer,
@@ -133,6 +149,6 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
         retries=retries,
         input_tokens=tokens_in if usage_known and steps else None,
         output_tokens=tokens_out if usage_known and steps else None,
-        wall_clock_ms=round((time.perf_counter() - started) * 1000),
+        wall_clock_ms=wall_clock_ms,
         trace=trace,
     )
