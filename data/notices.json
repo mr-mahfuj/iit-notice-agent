@@ -1,0 +1,455 @@
+{
+  "corpus_version": "iit-notices-2026-12-01",
+  "notices": [
+    {
+      "id": "N-001",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "quiz",
+      "published_date": "2026-10-05",
+      "title": "[BSSE] Quiz 3 - SE 302 Software Design Patterns",
+      "text": "Quiz 3 of SE 302 (Software Design Patterns) will be held on 14 October 2026 during the regular class time (10:00 AM, Room 301). The quiz covers Chapters 5 to 7 of the textbook. Students who cannot attend must inform the course teacher before 12 October 2026."
+    },
+    {
+      "id": "N-002",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "midterm",
+      "published_date": "2026-10-12",
+      "title": "[BSSE] Midterm Examination Schedule - Fall 2026",
+      "text": "The Fall 2026 midterm examinations for all BSSE semesters will be held from 2 November 2026 to 12 November 2026. The detailed routine is on the department notice board. Admit cards can be collected from the office from 28 October 2026. Students with unpaid dues must clear them by 30 October 2026 to receive an admit card."
+    },
+    {
+      "id": "N-003",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "final_exam",
+      "published_date": "2026-11-16",
+      "title": "[BSSE] Final Examination Schedule - Fall 2026",
+      "text": "The Fall 2026 final examinations for BSSE students will start on 20 December 2026 and end on 7 January 2027. Examination form fill-up is open from 17 November 2026 and closes on 30 November 2026. Late form fill-up with a fine of BDT 1000 is accepted until 3 December 2026. The detailed routine will be published on 10 December 2026."
+    },
+    {
+      "id": "N-004",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "fee",
+      "published_date": "2026-11-20",
+      "title": "[BSSE] Semester Fee Payment - Spring 2027",
+      "text": "The Spring 2027 semester fee for BSSE students can be paid from 1 December 2026 to 20 December 2026 at the university bank booth. Payments made after 20 December 2026 and up to 31 December 2026 will carry a late fee of BDT 500. No payment will be accepted after 31 December 2026."
+    },
+    {
+      "id": "N-005",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "fee",
+      "published_date": "2026-11-22",
+      "title": "[MSSE] Semester Fee Payment - Spring 2027",
+      "text": "MSSE students must pay the Spring 2027 semester fee by 15 January 2027. The payment window opens on 5 December 2026. Late payment up to 22 January 2027 requires written permission from the Director."
+    },
+    {
+      "id": "N-006",
+      "program": "MIT",
+      "audience": "students",
+      "category": "fee",
+      "published_date": "2026-11-23",
+      "title": "[MIT] Semester Fee Payment - Spring 2027",
+      "text": "MIT students can pay the Spring 2027 semester fee from 10 December 2026 to 10 January 2027. A late fee of BDT 500 applies from 11 January 2027 to 17 January 2027."
+    },
+    {
+      "id": "N-007",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "thesis",
+      "published_date": "2026-10-20",
+      "title": "[MSSE] Thesis Proposal Submission - Spring 2027",
+      "text": "MSSE students who plan to start their thesis in Spring 2027 must submit a thesis proposal to the Thesis Coordinator by 25 November 2026. Proposal presentations will be held on 8 December 2026 and 9 December 2026. Supervisor allocation will be announced on 15 December 2026."
+    },
+    {
+      "id": "N-008",
+      "program": "MIT",
+      "audience": "students",
+      "category": "thesis",
+      "published_date": "2026-11-02",
+      "title": "[MIT] Final Project Proposal Submission",
+      "text": "MIT students must submit their final project proposal to the Program Coordinator by 18 December 2026. Proposal presentations will take place in the week starting 4 January 2027. Proposals submitted late will not be considered for Spring 2027."
+    },
+    {
+      "id": "N-009",
+      "program": "ALL",
+      "audience": "teachers",
+      "category": "final_exam",
+      "published_date": "2026-11-18",
+      "title": "[ALL] Question Paper Submission for Final Examinations",
+      "text": "Course teachers must submit sealed question papers for the Fall 2026 final examinations to the Examination Committee by 10 December 2026. The moderation meeting will be held on 13 December 2026. Question papers submitted after the deadline will not be accepted."
+    },
+    {
+      "id": "N-010",
+      "program": "ALL",
+      "audience": "teachers",
+      "category": "midterm",
+      "published_date": "2026-11-10",
+      "title": "[ALL] Midterm Marks Submission - Fall 2026",
+      "text": "Teachers must submit Fall 2026 midterm marks to the examination office by 26 November 2026. The midterm examinations of all programs ended on 21 November 2026."
+    },
+    {
+      "id": "N-011",
+      "program": "ALL",
+      "audience": "teachers",
+      "category": "general",
+      "published_date": "2026-11-25",
+      "title": "[ALL] Faculty Meeting",
+      "text": "A faculty meeting will be held on 3 December 2026 at 3:00 PM in the seminar room. The agenda includes Spring 2027 course allocation and the examination schedule. All teachers are requested to attend."
+    },
+    {
+      "id": "N-012",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "admission",
+      "published_date": "2026-08-20",
+      "title": "[BSSE] Admission Test - Session 2026-27",
+      "text": "Applications for the BSSE 1st year admission test (session 2026-27) are open online from 1 September 2026 to 30 September 2026. The admission test will be held on 24 October 2026. The result will be published on 3 November 2026."
+    },
+    {
+      "id": "N-013",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "admission",
+      "published_date": "2026-11-15",
+      "title": "[MSSE] Admission Circular - Spring 2027",
+      "text": "Applications are invited for admission to the MSSE program for Spring 2027. The last date of online application is 10 January 2027. The admission test will be held on 24 January 2027 at 10:00 AM. The result will be published on 30 January 2027. The application fee is BDT 1500."
+    },
+    {
+      "id": "N-014",
+      "program": "MIT",
+      "audience": "students",
+      "category": "admission",
+      "published_date": "2026-11-15",
+      "title": "[MIT] Admission Circular - Spring 2027",
+      "text": "Applications are invited for admission to the MIT program for Spring 2027. The last date of online application is 12 January 2027. The admission test will be held on 25 January 2027 at 10:00 AM. The result will be published on 31 January 2027. The application fee is BDT 1500."
+    },
+    {
+      "id": "N-015",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "result",
+      "published_date": "2026-11-21",
+      "title": "[BSSE] Midterm Results and Script Review - Fall 2026",
+      "text": "The Fall 2026 midterm results for BSSE students were published on 21 November 2026. Students who want a script review must apply at the office by 27 November 2026 and pay BDT 200 per course. Review results will be announced on 2 December 2026."
+    },
+    {
+      "id": "N-016",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "scholarship",
+      "published_date": "2026-09-15",
+      "title": "[BSSE] Merit Scholarship Application - Fall 2026",
+      "text": "Applications for the BSSE merit scholarship for Fall 2026 must be submitted by 10 October 2026. Shortlisted students will be interviewed on 20 October 2026. Eligible students must have a CGPA of at least 3.50."
+    },
+    {
+      "id": "N-017",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "scholarship",
+      "published_date": "2026-10-28",
+      "title": "[MSSE] Research Assistantship Applications",
+      "text": "The institute invites MSSE students to apply for research assistantships. Applications must be submitted by 22 December 2026 with a CV and a one-page research statement. Interviews will be held on 5 January 2027."
+    },
+    {
+      "id": "N-018",
+      "program": "ALL",
+      "audience": "all",
+      "category": "holiday",
+      "published_date": "2026-11-30",
+      "title": "[ALL] Department Closed on Victory Day",
+      "text": "The department will remain closed on 16 December 2026 for Victory Day. Regular classes and office activities will resume on 17 December 2026."
+    },
+    {
+      "id": "N-019",
+      "program": "ALL",
+      "audience": "all",
+      "category": "general",
+      "published_date": "2026-10-28",
+      "title": "[ALL] Office Hours During Midterm Examinations",
+      "text": "During the midterm examination period from 2 November 2026 to 21 November 2026, the department office will remain open from 9:00 AM to 4:00 PM for exam-related services."
+    },
+    {
+      "id": "N-020",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "class",
+      "published_date": "2026-11-05",
+      "title": "[BSSE] Makeup Class - SE 305 Software Testing",
+      "text": "A makeup class for SE 305 (Software Testing) will be held on 8 November 2026 at 11:00 AM in Room 204 to cover a class missed earlier. Attendance in the makeup class is mandatory."
+    },
+    {
+      "id": "N-021",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "quiz",
+      "published_date": "2026-10-20",
+      "title": "[BSSE] Quiz 2 - SE 304 Database Systems",
+      "text": "Quiz 2 of SE 304 (Database Systems) will be held on 27 October 2026 in the regular class. The quiz covers normalization and SQL joins. Students must bring their ID cards."
+    },
+    {
+      "id": "N-022",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "quiz",
+      "published_date": "2026-10-12",
+      "title": "[BSSE] Quiz 3 Postponed - SE 302 Software Design Patterns",
+      "text": "Quiz 3 of SE 302 (Software Design Patterns), which was scheduled for 14 October 2026, is postponed because of a clash with a seminar. The new date of the quiz is 21 October 2026 at the same time and in the same room. The syllabus is unchanged."
+    },
+    {
+      "id": "N-023",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "quiz",
+      "published_date": "2026-09-28",
+      "title": "[MSSE] Quiz 1 - SE 503 Advanced Software Architecture",
+      "text": "Quiz 1 of SE 503 (Advanced Software Architecture) for MSSE students will be held on 6 October 2026 at 6:00 PM. The syllabus is Chapters 1 to 3."
+    },
+    {
+      "id": "N-024",
+      "program": "MIT",
+      "audience": "students",
+      "category": "quiz",
+      "published_date": "2026-10-08",
+      "title": "[MIT] Quiz - MIT 612 Information Security",
+      "text": "A quiz on MIT 612 (Information Security) for MIT students will be held on 15 October 2026 at 6:30 PM in Room 402. The quiz covers cryptography basics and access control."
+    },
+    {
+      "id": "N-025",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "midterm",
+      "published_date": "2026-10-14",
+      "title": "[MSSE] Midterm Examination Schedule - Fall 2026",
+      "text": "The Fall 2026 midterm examinations for MSSE students will be held from 9 November 2026 to 14 November 2026 in Room 401. Students must clear all dues by 5 November 2026 to collect admit cards."
+    },
+    {
+      "id": "N-026",
+      "program": "MIT",
+      "audience": "students",
+      "category": "midterm",
+      "published_date": "2026-10-14",
+      "title": "[MIT] Midterm Examination Schedule - Fall 2026",
+      "text": "The Fall 2026 midterm examinations for MIT students will be held from 16 November 2026 to 21 November 2026 in Room 402. Students must clear all dues by 12 November 2026 to collect admit cards."
+    },
+    {
+      "id": "N-027",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "final_exam",
+      "published_date": "2026-11-18",
+      "title": "[MSSE] Final Examination Schedule - Fall 2026",
+      "text": "The Fall 2026 final examinations for MSSE students will start on 10 January 2027 and end on 20 January 2027. Exam form fill-up closes on 5 December 2026. Late fill-up with a fine of BDT 1000 is accepted until 8 December 2026."
+    },
+    {
+      "id": "N-028",
+      "program": "MIT",
+      "audience": "students",
+      "category": "final_exam",
+      "published_date": "2026-11-18",
+      "title": "[MIT] Final Examination Schedule - Fall 2026",
+      "text": "The Fall 2026 final examinations for MIT students will start on 12 January 2027 and end on 22 January 2027. Exam form fill-up closes on 7 December 2026. Late fill-up with a fine of BDT 1000 is accepted until 10 December 2026."
+    },
+    {
+      "id": "N-029",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "event",
+      "published_date": "2026-11-12",
+      "title": "[BSSE] Software Engineering Project Showcase 2026",
+      "text": "The IIT Software Engineering Project Showcase 2026 will be held on 6 December 2026 from 10:00 AM to 4:00 PM in the university auditorium. Teams must register by 28 November 2026. The poster PDF must be submitted by 2 December 2026. Winners will be announced at the closing ceremony."
+    },
+    {
+      "id": "N-030",
+      "program": "ALL",
+      "audience": "all",
+      "category": "event",
+      "published_date": "2026-11-24",
+      "title": "[ALL] IIT Annual Seminar on Agentic Software Engineering",
+      "text": "IIT will host an annual seminar on Agentic Software Engineering on 12 December 2026 at 2:00 PM in Room 501. The seminar is open to all students and teachers. Registration is free but seats are limited, and registration closes on 9 December 2026."
+    },
+    {
+      "id": "N-031",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "general",
+      "published_date": "2026-11-08",
+      "title": "[BSSE] Internship Report Submission - Fall 2026",
+      "text": "BSSE students who completed their internship in Fall 2026 must submit the internship report to the office by 15 December 2026. Viva voce examinations will be held on 2 January 2027 and 3 January 2027. Reports must follow the department template (SE 701)."
+    },
+    {
+      "id": "N-032",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "registration",
+      "published_date": "2026-11-28",
+      "title": "[BSSE] Course Registration - Spring 2027",
+      "text": "Online course registration for Spring 2027 for BSSE students will be open from 21 December 2026 to 28 December 2026. Add and drop will be allowed on 4 January 2027 and 5 January 2027. Students must have cleared the semester fee before registering."
+    },
+    {
+      "id": "N-033",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "registration",
+      "published_date": "2026-11-28",
+      "title": "[MSSE] Course Registration - Spring 2027",
+      "text": "Online course registration for Spring 2027 for MSSE students will be open from 11 January 2027 to 17 January 2027. Add and drop will be allowed on 24 January 2027."
+    },
+    {
+      "id": "N-034",
+      "program": "MIT",
+      "audience": "students",
+      "category": "registration",
+      "published_date": "2026-11-28",
+      "title": "[MIT] Course Registration - Spring 2027",
+      "text": "Online course registration for Spring 2027 for MIT students will be open from 12 January 2027 to 18 January 2027. Add and drop will be allowed on 25 January 2027."
+    },
+    {
+      "id": "N-035",
+      "program": "ALL",
+      "audience": "teachers",
+      "category": "final_exam",
+      "published_date": "2026-11-30",
+      "title": "[ALL] Grade Submission for Fall 2026 Final Examinations",
+      "text": "Course teachers must submit Fall 2026 final examination grades to the examination office within 15 days of the last exam. For BSSE courses the deadline is 22 January 2027. For MSSE and MIT courses the deadline is 5 February 2027."
+    },
+    {
+      "id": "N-036",
+      "program": "ALL",
+      "audience": "teachers",
+      "category": "midterm",
+      "published_date": "2026-10-26",
+      "title": "[ALL] Invigilation Duty Roster - Midterm Examinations",
+      "text": "The invigilation duty roster for the Fall 2026 midterm examinations has been published. Teachers who need a duty swap must email the Examination Committee by 29 October 2026. The first exam day is 2 November 2026."
+    },
+    {
+      "id": "N-037",
+      "program": "ALL",
+      "audience": "teachers",
+      "category": "general",
+      "published_date": "2026-11-30",
+      "title": "[ALL] Course Outline Submission - Spring 2027",
+      "text": "Teachers must submit course outlines for all Spring 2027 courses to the Academic Committee by 14 January 2027. Outlines should include weekly topics, assessment weights and the grading policy."
+    },
+    {
+      "id": "N-038",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "general",
+      "published_date": "2026-09-10",
+      "title": "[BSSE] Replacement of Lost ID Card",
+      "text": "BSSE students who have lost their ID card may apply for a replacement at the office with a copy of a general diary and a fee of BDT 300. Applications are accepted on all working days and there is no application deadline. The new card is issued within 10 working days."
+    },
+    {
+      "id": "N-039",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "fee",
+      "published_date": "2026-09-02",
+      "title": "[BSSE] Fee Waiver Application - Fall 2026",
+      "text": "BSSE students facing financial difficulty may apply for a Fall 2026 fee waiver by 20 September 2026. The committee will announce its decision on 30 September 2026."
+    },
+    {
+      "id": "N-040",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "thesis",
+      "published_date": "2026-11-26",
+      "title": "[MSSE] Thesis Defense Schedule - Fall 2026",
+      "text": "The MSSE thesis defenses for Fall 2026 will be held on 21 December 2026, 22 December 2026 and 23 December 2026. Students must submit three hard copies of the final thesis to the Thesis Coordinator by 7 December 2026. The examiner list will be published on 10 December 2026."
+    },
+    {
+      "id": "N-041",
+      "program": "MIT",
+      "audience": "students",
+      "category": "event",
+      "published_date": "2026-10-22",
+      "title": "[MIT] Industry Seminar on Cloud Security",
+      "text": "An industry seminar on cloud security for MIT students will be held on 29 October 2026 at 3:00 PM in Room 402. Attendance is optional and registration is not required."
+    },
+    {
+      "id": "N-042",
+      "program": "ALL",
+      "audience": "all",
+      "category": "general",
+      "published_date": "2026-11-27",
+      "title": "[ALL] Library Book Return",
+      "text": "All borrowed library books must be returned by 14 December 2026. A fine of BDT 10 per day per book applies to books returned after this date."
+    },
+    {
+      "id": "N-043",
+      "program": "ALL",
+      "audience": "all",
+      "category": "general",
+      "published_date": "2026-11-29",
+      "title": "[ALL] Campus Network Maintenance",
+      "text": "The campus network will be down for maintenance on 4 December 2026 from 1:00 AM to 5:00 AM. Wi-Fi and the student portal will be unavailable during this time."
+    },
+    {
+      "id": "N-044",
+      "program": "ALL",
+      "audience": "students",
+      "category": "general",
+      "published_date": "2026-10-30",
+      "title": "[ALL] Convocation 2026 Registration",
+      "text": "Graduating students who want to attend the 2026 convocation must register at the office by 30 November 2026. The convocation date will be announced later."
+    },
+    {
+      "id": "N-045",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "scholarship",
+      "published_date": "2026-11-05",
+      "title": "[BSSE] Teaching Assistant Applications - Spring 2027",
+      "text": "Final-year BSSE students can apply for teaching assistant positions for Spring 2027. Applications must be submitted by 20 November 2026 with a recent transcript. Selected candidates will be notified on 25 November 2026."
+    },
+    {
+      "id": "N-046",
+      "program": "MSSE",
+      "audience": "students",
+      "category": "class",
+      "published_date": "2026-11-23",
+      "title": "[MSSE] Seminar Course SE 590 Presentation Schedule",
+      "text": "Presentations for the MSSE seminar course SE 590 will be held on 3 December 2026, 4 December 2026 and 5 December 2026. Presentation slides must be emailed to the course coordinator by 1 December 2026."
+    },
+    {
+      "id": "N-047",
+      "program": "MIT",
+      "audience": "students",
+      "category": "thesis",
+      "published_date": "2026-11-14",
+      "title": "[MIT] Capstone Project Progress Report",
+      "text": "MIT students must submit their capstone project progress report by 24 November 2026. Mid-evaluation presentations will be held on 30 November 2026."
+    },
+    {
+      "id": "N-048",
+      "program": "BSSE",
+      "audience": "students",
+      "category": "fee",
+      "published_date": "2026-11-21",
+      "title": "[BSSE] Fee Installment Request - Spring 2027",
+      "text": "BSSE students who cannot pay the Spring 2027 semester fee in one payment may request installments. Requests must be submitted to the accounts office by 10 December 2026. Approved students must pay the first installment by 20 December 2026 and the second installment by 20 January 2027."
+    },
+    {
+      "id": "N-049",
+      "program": "ALL",
+      "audience": "all",
+      "category": "general",
+      "published_date": "2026-09-01",
+      "title": "[ALL] Revised Office Timing",
+      "text": "From 6 September 2026 the department office will be open from 9:00 AM to 5:00 PM, Sunday to Thursday. The office will remain closed on Friday and Saturday."
+    },
+    {
+      "id": "N-050",
+      "program": "ALL",
+      "audience": "all",
+      "category": "class",
+      "published_date": "2026-11-22",
+      "title": "[ALL] Classes Cancelled on 24 November 2026",
+      "text": "All classes scheduled on 24 November 2026 are cancelled because of a teacher training workshop. Makeup classes will be announced by the respective course teachers."
+    }
+  ]
+}

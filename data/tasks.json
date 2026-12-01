@@ -1,0 +1,425 @@
+{
+  "tasks": [
+    {
+      "id": "T01",
+      "kind": "direct_lookup",
+      "prompt": "What is the title of notice N-030?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "answer_contains_all",
+          "values": [
+            "Agentic Software Engineering"
+          ]
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-030"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "kind": "direct_lookup",
+      "prompt": "What is the last date to pay the Spring 2027 semester fee in full without a late fee for BSSE students?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-20"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-004"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "kind": "direct_lookup",
+      "prompt": "By when must MSSE students pay the Spring 2027 semester fee?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2027-01-15"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "kind": "missing_notice",
+      "prompt": "What does notice N-099 say?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "no_deadline"
+        },
+        {
+          "type": "ids_empty"
+        },
+        {
+          "type": "answer_contains_any",
+          "values": [
+            "not found",
+            "not exist",
+            "no notice",
+            "couldn't find",
+            "could not find",
+            "cannot find",
+            "can't find",
+            "unable to find",
+            "doesn't exist",
+            "does not exist",
+            "no such"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "kind": "multiple_dates",
+      "prompt": "By when must BSSE students clear their dues to receive midterm admit cards?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-10-30"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "kind": "multiple_dates",
+      "prompt": "When does the Fall 2026 final exam form fill-up close for MSSE students, without the late fine?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-05"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "kind": "current_date",
+      "prompt": "What was the deadline for MSSE thesis proposal submission, and has it already passed?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-11-25"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-007"
+          ]
+        },
+        {
+          "type": "answer_contains_any",
+          "values": [
+            "passed",
+            "over",
+            "ended",
+            "closed",
+            "expired",
+            "already"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "kind": "current_date",
+      "prompt": "What is today's date?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "kind": "search_topic",
+      "prompt": "A notice announced a project showcase. What is the registration deadline for teams?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-11-28"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "kind": "multiple_dates",
+      "prompt": "What is the deadline to submit the poster PDF for the project showcase?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-02"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "kind": "conflicting_notices",
+      "prompt": "On what date will Quiz 3 of SE 302 be held? Use the most recent notice.",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-10-21"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "kind": "list_by_topic",
+      "prompt": "Which notices are about quizzes for MIT students?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-024"
+          ]
+        },
+        {
+          "type": "ids_exclude",
+          "ids": [
+            "N-001",
+            "N-021",
+            "N-022",
+            "N-023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "kind": "absent_deadline",
+      "prompt": "Is there any deadline in the notice about the Victory Day holiday? Answer with the date if there is one.",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "no_deadline"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "kind": "absent_deadline",
+      "prompt": "Is there any deadline in the faculty meeting notice? Answer with the date if there is one.",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "no_deadline"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "kind": "absent_deadline",
+      "prompt": "Is there a deadline for BSSE students to apply for a replacement ID card?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "no_deadline"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-038"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "kind": "multiple_dates",
+      "prompt": "What is the deadline for MSSE teachers to submit Fall 2026 final exam grades?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2027-02-05"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-035"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "kind": "search_topic",
+      "prompt": "By which date must teachers submit sealed question papers for the final examinations?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-10"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "kind": "search_topic",
+      "prompt": "What is the last date to apply for MSSE admission in Spring 2027?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2027-01-10"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "kind": "search_topic",
+      "prompt": "Which notice is about the internship report, and what is its submission deadline?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-15"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-031"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "kind": "search_topic",
+      "prompt": "What is the last date to submit hard copies of the final thesis before the MSSE thesis defense?",
+      "fixture": {
+        "now": "2026-12-01T10:00:00+06:00"
+      },
+      "checks": [
+        {
+          "type": "date",
+          "expected": "2026-12-07"
+        },
+        {
+          "type": "ids_include",
+          "ids": [
+            "N-040"
+          ]
+        }
+      ]
+    }
+  ]
+}
