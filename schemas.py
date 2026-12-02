@@ -6,7 +6,7 @@ The model must answer with ONE JSON object, either a tool call or a final answer
   {"type": "final", "answer": "<text>", "notice_ids": ["N-001"], "date": "YYYY-MM-DD" | null}
 
 parse_reply returns (reply, None) when valid and (None, error_message) when not.
-The error message is written for the model: the loop feeds it back so the model can fix its reply.
+The loop records the error message in the attempt trace before terminating.
 """
 from __future__ import annotations
 
@@ -17,19 +17,7 @@ from typing import Optional
 
 from tools import ToolRegistry
 
-_FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 _ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
-
-
-def _load_json(raw: str):
-    text = _FENCE.sub("", raw.strip()).strip()  # tolerate ```json fences
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        start, end = text.find("{"), text.rfind("}")
-        if start != -1 and end > start:  # tolerate text around the object
-            return json.loads(text[start:end + 1])
-        raise
 
 
 def _valid_date(value) -> bool:
@@ -44,7 +32,7 @@ def _valid_date(value) -> bool:
 
 def parse_reply(raw: str, registry: ToolRegistry) -> tuple[Optional[dict], Optional[str]]:
     try:
-        data = _load_json(raw)
+        data = json.loads(raw)
     except json.JSONDecodeError as exc:
         return None, f"Reply is not valid JSON ({exc.msg}). Reply with exactly one JSON object and nothing else."
     if not isinstance(data, dict):

@@ -74,20 +74,19 @@ The model must reply with exactly one JSON object (Ollama's JSON mode is on):
 
 1. Ask the model; validate the reply (JSON, `type`, registered tool, valid arguments, valid final fields).
 2. Valid tool call: run it, feed back `OBSERVATION call_id=call_N ...`. A tool exception (e.g. `TimeoutError`) becomes a structured error observation (`{"ok": false, "error": {"code": "timeout", ...}}`) so the agent can retry.
-3. **Self-healing:** an invalid reply is *not* executed. Its error message is sent back to the model ("ERROR: ... Reply again with ONE valid JSON object"). This is allowed up to `MAX_RETRIES` times per attempt.
-4. Stop on a valid final answer (`completed`), when retries run out (`malformed_reply`), when `MAX_STEPS` model requests are used (`step_limit`), or when the model backend fails (`model_error`).
+3. Stop immediately on a malformed reply (`malformed_reply`) and record the validation error in the trace. Stop on a valid final answer (`completed`), when `MAX_STEPS` model requests are used (`step_limit`), or when the model backend fails (`model_error`).
 
-`steps` counts every model request, including retries and the request that produces the final answer. Set `MAX_RETRIES=0` to stop at the first malformed reply.
+`steps` counts every model request, including the request that produces the final answer. A tool retry is recorded as another tool call in the same attempt.
 
 ## Run records (JSONL)
 
-One JSON object per attempt: `task_id`, `run_id`, `status`, `final_answer`, `steps`, `tool_calls`, `retries`, `tokens {input, output}`, `cost`, `wall_clock_ms`, `trace`, and in evaluation also `trial`, `model`, `verdict {passed, reason}`. `trace` lists every model decision in order (tool calls with arguments, observation and duration; invalid replies with the error; the final answer), so an attempt can be reconstructed.
+Each attempt produces one JSON object with `task_id`, `run_id`, `status`, `final_answer`, `steps`, `tool_calls`, `tokens {input, output}`, `cost`, `wall_clock_ms`, and `trace`. Evaluation also records `trial`, `model`, and `verdict {passed, reason}`. The trace records tool calls and observations, malformed replies and their errors, and final answers in order.
 
 **Token and cost policy:** tokens are summed over all model calls. If any call reports no usage, both token fields are `null` (a partial sum would look exact but be wrong). `cost` = tokens x the per-million prices `INPUT_PRICE_PER_MTOK` / `OUTPUT_PRICE_PER_MTOK` (Class 1 ledger rates); it is `null` when a price is unset or tokens are `null`. A local Ollama model has no price, so cost is `null` by default.
 
 ## Tests
 
-`test_agent.py` runs the real loop with a `ScriptedModel` that returns prepared replies and snapshots every request (`deepcopy`). Required cases: malformed reply (handler never runs), tool exception (timeout then success; asserts the *requests* contain the timeout and then the notice text, not just the final status), step cap (`max_steps=2`, exactly two requests, final reply unused). Extra tests cover self-healing, retry exhaustion, argument validation, the real tools on the corpus, graders, metrics and the JSONL record.
+`test_agent.py` runs the real loop with a `ScriptedModel` that returns prepared replies and snapshots every request (`deepcopy`). The required tests check that a malformed reply stops the loop before the handler runs, a tool timeout and its successful retry both reach the model, and a two-step cap leaves the final reply unused. Other tests cover argument validation, the real tools, graders, metrics, and JSONL records.
 
 ## Evaluation
 
@@ -95,9 +94,9 @@ One JSON object per attempt: `task_id`, `run_id`, `status`, `final_answer`, `ste
 
 - **Fresh trials:** each trial builds a new registry (fresh corpus copy and a fixed clock, `2026-12-01T10:00:00+06:00`) and a new conversation.
 - **Hidden answers:** expected results exist only in `tasks.json` checks, never in the prompt.
-- **Graders** (`graders.py`) are Python checks on the structured final answer: exact `date`, cited `notice_ids`, `null` date for absent deadlines, required words. Each trial gets a verdict and a reason (`wrong_date: expected ..., got ...`).
+- **Graders** (`graders.py`) check the expected date in both `date` and the answer text. For single-date questions, the answer text uses ISO format or an English month name with the year and includes only the requested date. Absent-deadline answers must say there is no deadline and set `date` to `null`. Task checks can also verify cited notice IDs and required words. Each trial gets a verdict and a reason.
 - **Metrics:** `pass@3` = tasks with at least one pass / 20; `pass^3` = tasks with three passes / 20; per-trial pass rate = passes / 60. The summary also has failure reasons, median and p95 elapsed time (nearest-rank), tokens, cost where available, and statuses.
-- **Reproducibility:** `summary.json` records model, host, temperature, seed, context size, steps/retries limits, corpus version and SHA-256, system prompt SHA-256 (full text in `system_prompt.txt`), fixture time and Python version. `SEED` is empty by default so trials can differ; for an identical re-run set `TEMPERATURE=0` and a `SEED`.
+- **Reproducibility:** `summary.json` records the model, host, temperature, seed, context size, step cap, corpus version and SHA-256, system prompt SHA-256 (full text in `system_prompt.txt`), fixture time, and Python version. Set `TEMPERATURE=0` and a `SEED` to reduce run-to-run variation.
 
 ## Notes
 

@@ -71,7 +71,7 @@
       },
       "checks": [
         {
-          "type": "no_deadline"
+          "type": "no_date"
         },
         {
           "type": "ids_empty"

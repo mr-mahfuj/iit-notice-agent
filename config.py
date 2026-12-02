@@ -67,7 +67,6 @@ class Settings:
     model_timeout_s: float
     # loop
     max_steps: int
-    max_retries: int
     # data
     notices_path: Path
     tasks_path: Path
@@ -90,7 +89,6 @@ def load_settings() -> Settings:
         seed=_opt_int("SEED"),
         model_timeout_s=_float("MODEL_TIMEOUT_S", 120),
         max_steps=_int("MAX_STEPS", 8),
-        max_retries=_int("MAX_RETRIES", 2),
         notices_path=_path("NOTICES_PATH", "data/notices.json"),
         tasks_path=_path("TASKS_PATH", "data/tasks.json"),
         results_dir=_path("RESULTS_DIR", "results"),

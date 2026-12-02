@@ -34,7 +34,7 @@ Final answer:
 {"type": "final", "answer": "<short answer in plain English>", "notice_ids": ["<id>", ...], "date": "<YYYY-MM-DD or null>"}
 
 Final answer fields (all three are required):
-- "answer": non-empty string.
+- "answer": non-empty string. If the question asks for one date, state that date in the answer with its year and omit unrelated dates. Use YYYY-MM-DD or an English month name. If the notice has no deadline, say so explicitly.
 - "notice_ids": ids of the notices your answer is based on. Use [] if none.
 - "date": the one date the question asks about (for example a deadline), written as YYYY-MM-DD. Use null if the question is not about a date or the notice has no such date.
 

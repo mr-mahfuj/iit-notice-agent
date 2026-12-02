@@ -38,7 +38,7 @@ def main() -> int:
     def ask(question: str) -> None:
         registry = build_registry(settings.notices_path, settings.timezone, settings.fixed_now)
         system_prompt = build_system_prompt(registry)
-        result = run_agent(question, model, registry, settings.max_steps, settings.max_retries, system_prompt)
+        result = run_agent(question, model, registry, settings.max_steps, system_prompt)
         record = build_record("adhoc", new_run_id(), result,
                               settings.input_price_per_mtok, settings.output_price_per_mtok, question=question)
         append_record(log_path, record)

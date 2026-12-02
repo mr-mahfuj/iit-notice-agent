@@ -2,13 +2,12 @@
 
 Terminal statuses:
   completed        the model gave a valid final answer
-  malformed_reply  the model kept sending invalid replies and the retry budget (max_retries) ran out
+  malformed_reply  the model returned an invalid reply
   step_limit       max_steps model requests were used without a final answer
   model_error      the model backend could not be reached
 
 Counting rules:
-  steps    = model requests (retries after an invalid reply and the final-answer request all count)
-  retries  = invalid replies that were sent back to the model with an error message (self-healing)
+  steps    = model requests (including the request that produces a final answer)
 """
 from __future__ import annotations
 
@@ -32,7 +31,6 @@ class AgentResult:
     final_answer: Optional[dict]      # {"answer", "notice_ids", "date"} when completed, else None
     steps: int
     tool_calls: int
-    retries: int
     input_tokens: Optional[int]       # None if any model call did not report usage
     output_tokens: Optional[int]
     wall_clock_ms: int
@@ -44,13 +42,6 @@ def _observation_message(call_id: str, tool: str, observation: dict) -> str:
         f"OBSERVATION call_id={call_id} tool={tool}\n"
         f"{json.dumps(observation, ensure_ascii=False)}\n"
         "Continue: reply with ONE JSON object (a tool_call or a final answer)."
-    )
-
-
-def _error_message(error: str) -> str:
-    return (
-        f"ERROR: your last reply was rejected. {error}\n"
-        "Reply again with ONE valid JSON object that follows the reply schema."
     )
 
 
@@ -68,7 +59,7 @@ def _execute_tool(registry: ToolRegistry, tool: str, arguments: dict) -> tuple[d
     return observation, round((time.perf_counter() - started) * 1000)
 
 
-def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, max_retries: int = 2,
+def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8,
               system_prompt: Optional[str] = None) -> AgentResult:
     """Run one attempt. `model` is any callable: model(messages) -> LLMReply (or str)."""
     logger.info("Agent request question=%r", question)
@@ -78,7 +69,7 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
     ]
     started = time.perf_counter()
     trace: list = []
-    steps = tool_calls = retries = 0
+    steps = tool_calls = 0
     tokens_in = tokens_out = 0
     usage_known = True
     status = "step_limit"
@@ -107,16 +98,11 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
 
         parsed, error = parse_reply(reply.content, registry)
 
-        if error:  # invalid reply: tell the model what was wrong and ask again, while retries remain
+        if error:
             logger.info("Invalid model reply step=%d error=%r", steps, error)
             trace.append({"step": steps, "type": "invalid_reply", "raw": reply.content[:2000], "error": error})
-            if retries >= max_retries:
-                status = "malformed_reply"
-                break
-            retries += 1
-            messages.append({"role": "assistant", "content": reply.content})
-            messages.append({"role": "user", "content": _error_message(error)})
-            continue
+            status = "malformed_reply"
+            break
 
         if parsed["type"] == "final":
             final_answer = {k: parsed[k] for k in ("answer", "notice_ids", "date")}
@@ -139,14 +125,13 @@ def run_agent(question: str, model, registry: ToolRegistry, max_steps: int = 8, 
         messages.append({"role": "user", "content": _observation_message(call_id, parsed["tool"], observation)})
 
     wall_clock_ms = round((time.perf_counter() - started) * 1000)
-    logger.info("Agent finished status=%s steps=%d tool_calls=%d retries=%d duration_ms=%d final_answer=%r",
-                status, steps, tool_calls, retries, wall_clock_ms, final_answer)
+    logger.info("Agent finished status=%s steps=%d tool_calls=%d duration_ms=%d final_answer=%r",
+                status, steps, tool_calls, wall_clock_ms, final_answer)
     return AgentResult(
         status=status,
         final_answer=final_answer,
         steps=steps,
         tool_calls=tool_calls,
-        retries=retries,
         input_tokens=tokens_in if usage_known and steps else None,
         output_tokens=tokens_out if usage_known and steps else None,
         wall_clock_ms=wall_clock_ms,

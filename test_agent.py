@@ -58,13 +58,15 @@ class LoopTests(unittest.TestCase):
     def test_malformed_reply_never_runs_handler(self):
         executions = []
         registry = fake_registry(lambda **kw: executions.append(kw) or {"ok": True})
-        model = ScriptedModel([{"type": "tool_call", "tool": "get_notice", "arguments": {}}])  # required arg missing
+        model = ScriptedModel([{"type": "tool_call", "tool": "get_notice", "arguments": {}}, final()])
 
-        result = run_agent("q", model, registry, max_steps=5, max_retries=0)
+        result = run_agent("q", model, registry, max_steps=5)
 
         self.assertEqual(result.status, "malformed_reply")
         self.assertEqual(executions, [])  # handler never ran
         self.assertEqual((result.steps, result.tool_calls), (1, 0))
+        self.assertEqual(len(model.requests), 1)
+        self.assertEqual(model.replies, [final()])
 
     def test_tool_exception_is_forwarded_and_agent_recovers(self):
         executions = []
@@ -100,32 +102,32 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(len(model.replies), 1)  # the final reply was never used
         self.assertIsNone(result.final_answer)
 
-    def test_invalid_reply_is_fed_back_and_agent_self_heals(self):
+    def test_invalid_final_answer_stops_on_the_last_step(self):
         registry = fake_registry(lambda **kw: {"ok": True})
         bad = {"type": "final", "answer": "oops", "notice_ids": [], "date": "05/12/2026"}  # wrong date format
         model = ScriptedModel([bad, final()])
 
-        result = run_agent("q", model, registry, max_steps=5, max_retries=2)
+        result = run_agent("q", model, registry, max_steps=1)
 
-        self.assertEqual(result.status, "completed")
-        self.assertEqual((result.steps, result.retries), (2, 1))
-        feedback = model.requests[1][-1]["content"]
-        self.assertTrue(feedback.startswith("ERROR"))
-        self.assertIn("YYYY-MM-DD", feedback)
-        self.assertEqual(model.requests[1][-2]["role"], "assistant")  # the bad reply is part of the conversation
-
-    def test_retries_run_out(self):
-        model = ScriptedModel(["not json", "still not json", "nope", final()])
-        result = run_agent("q", model, fake_registry(lambda **kw: {"ok": True}), max_steps=10, max_retries=2)
         self.assertEqual(result.status, "malformed_reply")
-        self.assertEqual((result.steps, result.retries), (3, 2))
+        self.assertIsNone(result.final_answer)
+        self.assertIn("YYYY-MM-DD", result.trace[0]["error"])
 
-    def test_unknown_tool_and_code_fences_are_handled(self):
-        fenced = "```json\n" + json.dumps(final()) + "\n```"
-        model = ScriptedModel([{"type": "tool_call", "tool": "delete_everything", "arguments": {}}, fenced])
-        result = run_agent("q", model, fake_registry(lambda **kw: {"ok": True}), max_retries=1)
-        self.assertEqual(result.status, "completed")
-        self.assertIn("Unknown tool", model.requests[1][-1]["content"])
+    def test_reply_must_be_one_json_object_with_a_registered_tool(self):
+        registry = fake_registry(lambda **kw: {"ok": True})
+        invalid_replies = [
+            "not json",
+            {"type": "tool_call", "tool": "unknown", "arguments": {}},
+            "```json\n" + json.dumps(final()) + "\n```",
+            "Here is my answer: " + json.dumps(final()),
+        ]
+        for reply in invalid_replies:
+            with self.subTest(reply=reply):
+                model = ScriptedModel([reply, final()])
+                result = run_agent("q", model, registry)
+                self.assertEqual(result.status, "malformed_reply")
+                self.assertEqual(result.steps, 1)
+                self.assertEqual(result.tool_calls, 0)
 
 
 class ToolTests(unittest.TestCase):
@@ -177,17 +179,42 @@ class ToolTests(unittest.TestCase):
 
 class GraderMetricsRecordTests(unittest.TestCase):
     def _result(self, final_answer, status="completed"):
-        return AgentResult(status, final_answer, 1, 0, 0, None, None, 5, [])
+        return AgentResult(status, final_answer, 1, 0, None, None, 5, [])
 
     def test_grader_checks_the_right_date_not_just_a_date(self):
         task = {"checks": [{"type": "date", "expected": "2026-12-20"}, {"type": "ids_include", "ids": ["N-004"]}]}
-        good = {"answer": "x", "notice_ids": ["N-004"], "date": "2026-12-20"}
+        good = {"answer": "Pay by 20 December 2026.", "notice_ids": ["N-004"], "date": "2026-12-20"}
         published = dict(good, date="2026-11-20")  # right format, but the publication date
         self.assertEqual(grade(task, self._result(good)), (True, "ok"))
         passed, reason = grade(task, self._result(published))
         self.assertFalse(passed)
         self.assertTrue(reason.startswith("wrong_date"))
         self.assertTrue(grade(task, self._result(None, "step_limit"))[1].startswith("status_step_limit"))
+
+        for answer in ("Pay by December 20th, 2026.", "Pay by 2026-12-20."):
+            with self.subTest(answer=answer):
+                self.assertEqual(grade(task, self._result(dict(good, answer=answer))), (True, "ok"))
+
+        for answer in (
+            "Pay by November 20, 2026.",
+            "The notice says to pay the fee on time.",
+            "The deadline is 20 November 2026. The notice also mentions 20 December 2026.",
+        ):
+            with self.subTest(answer=answer):
+                passed, reason = grade(task, self._result(dict(good, answer=answer)))
+                self.assertFalse(passed)
+                self.assertTrue(reason.startswith("answer_date_mismatch"))
+
+    def test_absent_deadline_must_be_stated_in_the_answer(self):
+        tasks = json.loads(TASKS.read_text())["tasks"]
+        task = next(task for task in tasks if task["id"] == "T13")
+        good = {"answer": "No deadline is mentioned.", "notice_ids": ["N-018"], "date": None}
+        self.assertEqual(grade(task, self._result(good)), (True, "ok"))
+        for answer in ("The notice is about Victory Day.", "The deadline is December 16, 2026."):
+            with self.subTest(answer=answer):
+                passed, reason = grade(task, self._result(dict(good, answer=answer)))
+                self.assertFalse(passed)
+                self.assertTrue(reason.startswith("answer_missing_text"))
 
     def test_metrics_follow_the_assignment_definitions(self):
         m = compute_metrics({"a": [True, False, True], "b": [True, True, True], "c": [False, False, False]})
@@ -199,7 +226,7 @@ class GraderMetricsRecordTests(unittest.TestCase):
     def test_every_attempt_writes_one_valid_jsonl_line(self):
         registry = fake_registry(lambda **kw: {"ok": True})
         for script in ([lookup(), final()], [{"type": "nope"}]):  # one completed, one malformed attempt
-            result = run_agent("q", ScriptedModel(script), registry, max_retries=0)
+            result = run_agent("q", ScriptedModel(script), registry)
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "runs.jsonl"
                 append_record(path, build_record("T00", "run-1", result))

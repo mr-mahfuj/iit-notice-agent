@@ -29,7 +29,7 @@ from tools import build_registry
 def run_trial(task: dict, trial: int, model, settings: Settings, system_prompt: str) -> dict:
     # A fresh registry per trial resets every fixture: corpus copy and the clock.
     registry = build_registry(settings.notices_path, settings.timezone, task["fixture"]["now"])
-    result = run_agent(task["prompt"], model, registry, settings.max_steps, settings.max_retries, system_prompt)
+    result = run_agent(task["prompt"], model, registry, settings.max_steps, system_prompt)
     passed, reason = grade(task, result)
     return build_record(
         task["id"], new_run_id(), result, settings.input_price_per_mtok, settings.output_price_per_mtok,
@@ -57,7 +57,6 @@ def summarize(records: list[dict], tasks: list[dict], meta: dict) -> dict:
         "failure_reasons": dict(failures.most_common()),
         "elapsed_ms": {"median": median(wall), "p95": percentile(wall, 95)},
         "avg_steps": round(sum(r["steps"] for r in records) / len(records), 2) if records else None,
-        "avg_retries": round(sum(r.get("retries", 0) for r in records) / len(records), 2) if records else None,
         "tokens": {
             "attempts_with_usage": len(known),
             "input": sum(r["tokens"]["input"] for r in known) if known else None,
@@ -80,7 +79,7 @@ def render_markdown(summary: dict) -> str:
         f"| Per-trial pass rate | {m['per_trial_pass_rate']:.3f} ({m['successful_trials']}/{m['total_trials']}) |",
         f"| Median elapsed | {e['median']:.0f} ms |",
         f"| p95 elapsed | {e['p95']:.0f} ms |",
-        f"| Avg model steps / retries | {summary['avg_steps']} / {summary['avg_retries']} |",
+        f"| Avg model steps | {summary['avg_steps']} |",
         f"| Tokens (input / output) | {t['input']} / {t['output']} (attempts with usage: {t['attempts_with_usage']}) |",
         f"| Cost (USD) | {summary['cost_usd'] if summary['cost_usd'] is not None else 'n/a (no prices configured; local model)'} |",
         "", "## Terminal statuses", "",
@@ -140,7 +139,6 @@ def main() -> int:
         "seed": settings.seed,
         "num_ctx": settings.num_ctx,
         "max_steps": settings.max_steps,
-        "max_retries": settings.max_retries,
         "trials_per_task": trials,
         "corpus_version": corpus.version,
         "corpus_sha256": corpus.sha256,

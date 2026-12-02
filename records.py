@@ -41,7 +41,6 @@ def build_record(task_id: str, run_id: str, result: AgentResult, input_price: Op
         "final_answer": result.final_answer,
         "steps": result.steps,
         "tool_calls": result.tool_calls,
-        "retries": result.retries,
         "tokens": {"input": result.input_tokens, "output": result.output_tokens},
         "cost": estimate_cost(result.input_tokens, result.output_tokens, input_price, output_price),
         "wall_clock_ms": result.wall_clock_ms,
