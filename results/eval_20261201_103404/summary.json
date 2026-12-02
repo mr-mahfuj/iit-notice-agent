@@ -1,0 +1,161 @@
+{
+  "metrics": {
+    "tasks": 20,
+    "trials_per_task": 3,
+    "total_trials": 60,
+    "successful_trials": 41,
+    "pass_at_k": 0.7,
+    "pass_hat_k": 0.65,
+    "per_trial_pass_rate": 0.6833333333333333
+  },
+  "per_task": {
+    "T01": {
+      "kind": "direct_lookup",
+      "passes": 3,
+      "trials": 3
+    },
+    "T02": {
+      "kind": "direct_lookup",
+      "passes": 0,
+      "trials": 3
+    },
+    "T03": {
+      "kind": "direct_lookup",
+      "passes": 3,
+      "trials": 3
+    },
+    "T04": {
+      "kind": "missing_notice",
+      "passes": 0,
+      "trials": 3
+    },
+    "T05": {
+      "kind": "multiple_dates",
+      "passes": 3,
+      "trials": 3
+    },
+    "T06": {
+      "kind": "multiple_dates",
+      "passes": 3,
+      "trials": 3
+    },
+    "T07": {
+      "kind": "current_date",
+      "passes": 0,
+      "trials": 3
+    },
+    "T08": {
+      "kind": "current_date",
+      "passes": 2,
+      "trials": 3
+    },
+    "T09": {
+      "kind": "search_topic",
+      "passes": 3,
+      "trials": 3
+    },
+    "T10": {
+      "kind": "multiple_dates",
+      "passes": 3,
+      "trials": 3
+    },
+    "T11": {
+      "kind": "conflicting_notices",
+      "passes": 0,
+      "trials": 3
+    },
+    "T12": {
+      "kind": "list_by_topic",
+      "passes": 3,
+      "trials": 3
+    },
+    "T13": {
+      "kind": "absent_deadline",
+      "passes": 0,
+      "trials": 3
+    },
+    "T14": {
+      "kind": "absent_deadline",
+      "passes": 0,
+      "trials": 3
+    },
+    "T15": {
+      "kind": "absent_deadline",
+      "passes": 3,
+      "trials": 3
+    },
+    "T16": {
+      "kind": "multiple_dates",
+      "passes": 3,
+      "trials": 3
+    },
+    "T17": {
+      "kind": "search_topic",
+      "passes": 3,
+      "trials": 3
+    },
+    "T18": {
+      "kind": "search_topic",
+      "passes": 3,
+      "trials": 3
+    },
+    "T19": {
+      "kind": "search_topic",
+      "passes": 3,
+      "trials": 3
+    },
+    "T20": {
+      "kind": "search_topic",
+      "passes": 3,
+      "trials": 3
+    }
+  },
+  "per_kind_pass_rate": {
+    "absent_deadline": 0.333,
+    "conflicting_notices": 0.0,
+    "current_date": 0.333,
+    "direct_lookup": 0.667,
+    "list_by_topic": 1.0,
+    "missing_notice": 0.0,
+    "multiple_dates": 1.0,
+    "search_topic": 1.0
+  },
+  "status_counts": {
+    "completed": 60
+  },
+  "failure_reasons": {
+    "wrong_date": 7,
+    "answer_missing_text": 6,
+    "unexpected_date": 6
+  },
+  "elapsed_ms": {
+    "median": 36273.5,
+    "p95": 42570
+  },
+  "avg_steps": 2.88,
+  "avg_retries": 0.0,
+  "tokens": {
+    "attempts_with_usage": 60,
+    "input": 278739,
+    "output": 6745
+  },
+  "cost_usd": null,
+  "reproducibility": {
+    "model": "qwen2.5:3b",
+    "ollama_host": "http://localhost:11434",
+    "temperature": 0.3,
+    "seed": null,
+    "num_ctx": 8192,
+    "max_steps": 8,
+    "max_retries": 2,
+    "trials_per_task": 3,
+    "corpus_version": "iit-notices-2026-12-01",
+    "corpus_sha256": "fadebc44b8cff175629217ea3806b65b2ada0e2ee367c06929184467e10ba4af",
+    "system_prompt_sha256": "221eb249d0a203bf3c1ee64da6296d501a0d156d7c56ef386f310b12f799da43",
+    "fixture_now": [
+      "2026-12-01T10:00:00+06:00"
+    ],
+    "python": "3.10.12",
+    "finished_utc": "2026-12-01T11:09:37+00:00"
+  }
+}

@@ -5,3 +5,4 @@ __pycache__/
 *.log
 results/*
 !results/.gitkeep
+!results/eval_20261201_103404/
